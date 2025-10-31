@@ -110,9 +110,7 @@ export class AuthService {
         tokenId: refreshTokenId,
       },
       {
-        expiresIn: this.configService.getOrThrow<string>(
-          'REFRESH_TOKEN_LIFETIME',
-        ),
+        expiresIn: this.configService.getOrThrow<any>('REFRESH_TOKEN_LIFETIME'),
       },
     );
 

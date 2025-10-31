@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import ngrok from 'ngrok';
+import ngrok from '@ngrok/ngrok';
 import { pathToFileURL } from 'node:url';
 import { Logger } from '@nestjs/common';
 
@@ -18,18 +18,18 @@ export async function setupTunnel() {
       logger.log('No tunnel scripts available. Shutting down...');
       return;
     }
-    const tunnelUrl = await ngrok.connect({
+    const tunnel = await ngrok.connect({
       authtoken: process.env['NGROK_TOKEN'],
       port,
     });
-    logger.log(`Tunnelling port localhost:${port} -> ${tunnelUrl}`);
+    logger.log(`Tunnelling port localhost:${port} -> ${tunnel.url()}`);
 
     for (const entry of entries) {
       if (entry == '.' || entry == '..' || entry == 'index.ts') continue;
       const url = pathToFileURL(join(__dirname, entry));
       const file = url.toString();
       const init = await import(file).then((mod) => mod.default as TunnelInit);
-      await init(tunnelUrl);
+      await init(tunnel.url() as string);
     }
   } catch (e) {
     logger.error(e.message, e.stack);

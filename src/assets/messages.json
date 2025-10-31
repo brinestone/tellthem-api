@@ -1,0 +1,7 @@
+{
+  "onboarding": {
+    "alreadyExists": "You account is already linked to *{{userNames}} ({{email}})*. If you want to disconnect your Telegram account from the account, please click the *Disconnect* button on your account's settings page.",
+    "welcome": "Hi [{{userNames}}](tg://user?id={{userId}}), thanks for connecting!\n\n{{url}} and enter the code shown below, to finish connecting your account and start earning your rewards.\n\n*{{code}}*\n",
+    "success": ""
+  }
+}
