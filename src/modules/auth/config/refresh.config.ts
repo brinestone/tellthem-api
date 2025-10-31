@@ -5,6 +5,6 @@ export default registerAs(
   'refresh-jwt',
   (): JwtSignOptions => ({
     secret: process.env.JWT_SECRET,
-    expiresIn: process.env.REFRESH_JWT_EXPIRE_IN,
+    expiresIn: process.env.REFRESH_TOKEN_LIFETIME as any,
   }),
 );

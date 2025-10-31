@@ -13,6 +13,11 @@ import { UpdatePrefsDto } from '../dto';
 
 @Injectable()
 export class UserService {
+  async findUserById(id: number) {
+    return await this.db.query.users.findFirst({
+      where: (u, { eq }) => eq(u.id, id),
+    });
+  }
   async generateVerificationCode(data: unknown, key?: string) {
     if (key) {
       const existingCode = await this.db

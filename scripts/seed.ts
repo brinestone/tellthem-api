@@ -20,9 +20,10 @@ type Seeder = {
 const logger = new Logger('Seeder');
 const seeders: Seeder[] = [users, categories, wallets];
 
+const url = new URL(process.env['DATABASE_URL'] as string);
 const pool = new Pool({
-  connectionString: process.env['DATABASE_URL'],
-  ssl: process.env.NODE_ENV !== 'development',
+  connectionString: url.toString(),
+  ssl: url.searchParams.has('sslmode', 'require'),
 });
 const db = drizzle(pool, {
   schema,

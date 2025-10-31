@@ -4,26 +4,21 @@ import { schema } from '@schemas/all';
 import { DefaultWriter } from 'db/log-writer';
 import { DefaultLogger } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import { Pool } from 'pg';
+import { Pool, PoolConfig } from 'pg';
 import { DrizzleDb } from './types/drizzle.types';
+import dbConfig from './config/db.config';
 
-export const DRIZZLE = Symbol('drizzle-conn');
+export const DRIZZLE = Symbol('drizzle-connection');
 
 @Module({
-  imports: [ConfigModule],
-  exports: [DRIZZLE],
+  imports: [ConfigModule.forFeature(dbConfig)],
+  exports: [DRIZZLE, ConfigModule],
   providers: [
     {
       provide: DRIZZLE,
-      inject: [ConfigService],
-      useFactory: (cs: ConfigService) => {
-        const dbUrl = cs.getOrThrow<string>('DATABASE_URL');
-
-        const pool = new Pool({
-          connectionString: dbUrl,
-          ssl: cs.get<string>('NODE_ENV', 'production') !== 'development',
-        });
-
+      inject: [dbConfig.KEY],
+      useFactory: (poolConfig: PoolConfig) => {
+        const pool = new Pool(poolConfig);
         return drizzle(pool, {
           schema,
           logger: new DefaultLogger({ writer: new DefaultWriter() }),
